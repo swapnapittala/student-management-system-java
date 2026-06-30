@@ -1,0 +1,95 @@
+package project1;
+//interface
+interface Printable{
+	 void printDetails();
+	
+}
+//abstract class
+abstract class Person{
+	//Encapsulation
+	private String name;
+	private int age;
+	
+	public void setName(String name) {
+		this.name=name;
+		
+	}
+	public String getName() {
+		return name;
+	}
+	public void setAge(int age) {
+		this.age=age;
+	}
+	public int getAge() {
+		return age;
+	}
+	Person(String name,int age){
+		this.name=name;
+		this.age=age;
+	}
+	abstract void role();
+	}
+
+class Student  extends Person  implements Printable{
+private String course;
+public void setCourse(String course) {
+	this.course=course;
+}
+public String getCourse() {
+	return course;
+}
+Student(String name,int age,String course){
+	super(name,age);  //call parent class
+	this.course=course;
+}
+
+
+
+public void role() {
+	System.out.println("Role : Student");
+}
+
+public void printDetails() {
+	System.out.println("Student Details");
+
+	  System.out.println("Name:"+getName());
+	  System.out.println("Age:"+getAge());
+	System.out.println("Course:"+getCourse());
+}
+}
+
+class Teacher  extends Person  implements Printable{
+	private String subject;
+	
+	public void setSubject(String subject) {
+		this.subject=subject;
+	}
+	public String getSubject() {
+		return subject;
+	}
+	Teacher(String name,int age,String subject){
+		super(name,age);
+		this.subject=subject;
+	}
+	public void role() {
+		System.out.println("Role : Teacher");
+	}
+	
+	public void printDetails() {
+		System.out.println("Teacher details");
+		System.out.println("Name:"+getName());
+		System.out.println("age:"+getAge());
+		System.out.println("Subject:"+getSubject());
+	}
+}
+	public class StudentManagementSystem{
+		public static void main(String[] args){
+			Student s=new Student("Swapna",20,"Cse");
+			Teacher t=new Teacher("Ravi",40,"Java");
+			s.role();
+			s.printDetails();
+			System.out.println();
+			t.role();
+			t.printDetails();
+		}
+}
